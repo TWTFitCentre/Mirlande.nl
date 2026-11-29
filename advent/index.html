@@ -141,7 +141,7 @@ button:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
    extra: leeg laten ("") als er die dag geen extraatje is.
    ================================================================ */
 const VAKJES = [
- {emo:"🎄",titel:"Welkom!",tekst:"De komende 24 dagen krijg je elke ochtend één kleine actie. Geen dieet, geen schema: pepernoten en gourmetten mogen gewoon.",actie:"Schrijf in één zin op waarom je meedoet. In je notities of op een briefje op de koelkast. Die zin hebben we op kerstavond weer nodig.",extra:"",check:"✅ als je zin er staat. En stem in de poll in de groep."},
+ {emo:"🎄",titel:"Welkom!",tekst:"De komende 24 dagen krijg je elke ochtend één kleine actie. Geen dieet, geen schema: pepernoten en gourmetten mogen gewoon.",actie:"Schrijf in één zin op waarom je meedoet. In je notities of op een briefje op de koelkast. Die zin hebben we op kerstavond weer nodig.",extra:"🎁 Extra cadeautje voor vandaag: vanavond om 21:00 is de gratis online webinar Body & Mind, met echte verhalen van vrouwen. Wie meekijkt, krijgt van mij het gratis december-e-book. Kies bij het aanmelden Mirlande als je coach.",extraLink:"https://mijnfitcentre.nl/webinar",extraLinkTekst:"Meld je gratis aan voor de webinar",check:"✅ als je zin er staat. En stem in de poll in de groep."},
  {emo:"🥚",titel:"Hoeveel eiwit heb jij nodig?",tekst:"Met genoeg eiwit houd je je spieren sterk, zit je langer vol en grijp je minder snel naar de pepernoten.",actie:"Vul mijn eiwitcalculator in. Dat duurt 2 minuten.",link:"https://thewinningteam.my.canva.site/app-voor-eiwitbehoefte-berekenen",linktekst:"Open de eiwitcalculator",extra:"🎁 Extraatje in de groep: de handpalmkaart. Zo vertaal je je getal naar je eigen hand, zonder tellen.",check:"😮 als het meer was dan je dacht, 👍 als het klopte."},
  {emo:"🥣",titel:"Je ontbijt",tekst:"Je hoeft je ontbijt niet om te gooien. Voeg één ding toe: een eitje of kipfilet op je brood, kwark door je yoghurt of noten over je havermout.",actie:"Kies welk eiwit je morgen aan je ontbijt toevoegt, en zet het klaar.",extra:"",check:"🥚, 🥣 of 🥜 voor wat jij kiest."},
  {emo:"🍫",titel:"Je noodsnack",tekst:"Om 4 uur nog bijna niks gegeten? Dan pak je wat er ligt. En in december ligt er altijd iets. Een noodsnack met eiwit, zonder koken, voorkomt dat.",actie:"Leg je noodsnack voor morgen klaar: in je tas, la of koelkast. Bijvoorbeeld kwark met bessen, rijstwafels met hüttenkäse of een gekookt eitje.",extra:"🎁 Extraatje in de groep: je snoepplan voor pakjesavond.",check:"1, 2, 3 of 🍫 als je je eigen noodsnack hebt."},
@@ -275,6 +275,7 @@ function toon(i){
   const a=$('k-actie'); a.textContent=v.actie;
   if(v.link){ const l=document.createElement('a'); l.href=v.link; l.target='_blank'; l.rel='noopener'; l.className='link'; l.textContent=' 👉 '+v.linktekst; a.appendChild(document.createElement('br')); a.appendChild(l); }
   $('k-extra').hidden=!v.extra; $('k-extra').textContent=v.extra;
+  if(v.extraLink){ const l=document.createElement('a'); l.href=v.extraLink; l.target='_blank'; l.rel='noopener'; l.className='link'; l.textContent='👉 '+v.extraLinkTekst; $('k-extra').appendChild(document.createElement('br')); $('k-extra').appendChild(l); }
   $('k-checkin').innerHTML='<b>Check-in:</b> reageer in WhatsApp met '+v.check.replace(/</g,'&lt;');
   knopStand();
   $('scherm').classList.add('aan');
