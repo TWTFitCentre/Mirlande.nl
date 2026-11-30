@@ -326,8 +326,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') sluit(); });
   function uitleg(){
     if(ios && (inApp || /CriOS|FxiOS|EdgiOS/.test(ua))) return '<ol class="stappen"><li>Open deze pagina eerst in <b>Safari</b>: tik op het kompasje of op ⋯ en kies <b>Open in Safari</b>.</li><li>Tik onderin op <b>Deel</b> (het vierkantje met het pijltje omhoog).</li><li>Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</li></ol>';
     if(ios) return '<ol class="stappen"><li>Tik onderin op <b>Deel</b> (het vierkantje met het pijltje omhoog).</li><li>Scroll een stukje en kies <b>Zet op beginscherm</b>.</li><li>Tik op <b>Voeg toe</b>. Klaar!</li></ol>';
-    if(inApp) return '<ol class="stappen"><li>Tik rechtsboven op de <b>drie puntjes ⋮</b> en kies <b>Openen in Chrome</b> (of in je browser).</li><li>Tik daar weer op <b>⋮</b> en kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>.</li></ol>';
-    return '<ol class="stappen"><li>Tik rechtsboven op de <b>drie puntjes ⋮</b> van je browser.</li><li>Kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>.</li><li>Tik op <b>Toevoegen</b>. Klaar!</li></ol>';
+    if(inApp) return '<ol class="stappen"><li>Tik rechtsboven op de <b>drie puntjes ⋮</b> en kies <b>Openen in Chrome</b> (of in je browser).</li><li>Tik daar weer op <b>⋮</b> en kies <b>Installeren en snelkoppeling</b>. Staat dat er niet? Dan heet het <b>Toevoegen aan startscherm</b>.</li></ol>';
+    return '<ol class="stappen"><li>Tik rechtsboven op de <b>drie puntjes ⋮</b> van je browser.</li><li>Scroll een stukje naar beneden en kies <b>Installeren en snelkoppeling</b>. Staat dat er niet? Dan heet het <b>Toevoegen aan startscherm</b>.</li><li>Kies <b>Installeren</b> en bevestig. Klaar!</li></ol>';
   }
   knop.addEventListener('click',async()=>{
     if(vraag){ vraag.prompt(); try{ const r=await vraag.userChoice; if(r.outcome==='accepted') knop.hidden=true; }catch(e){} vraag=null; return; }
