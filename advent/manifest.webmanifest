@@ -1,0 +1,17 @@
+{
+  "name": "In Balans December Door",
+  "short_name": "Mijn vakjes",
+  "description": "Elke ochtend om 7:00 een nieuw vakje. Eén actie, maximaal 5 minuten.",
+  "lang": "nl",
+  "id": "/advent/",
+  "start_url": "/advent/",
+  "scope": "/advent/",
+  "display": "standalone",
+  "background_color": "#142836",
+  "theme_color": "#142836",
+  "icons": [
+    { "src": "/advent/icoon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/advent/icoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/advent/icoon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -11,6 +11,12 @@
 <meta property="og:description" content="Elke ochtend om 7:00 een nieuw vakje. Eén actie, maximaal 5 minuten.">
 <meta property="og:image" content="https://mirlande.nl/img/december-kerstbal.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/advent/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/advent/icoon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mijn vakjes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 @font-face{font-family:'Anton';font-display:swap;src:url(/fonts/anton-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url(/fonts/poppins-latin-400-normal.woff2) format('woff2')}
@@ -70,6 +76,10 @@ h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;lette
 .knop.hoofd{background:var(--petrol);color:#fff}
 .knop.hoofd.klaar{background:#dfeeee;color:var(--petrol)}
 .knop.sec{background:#eef3f5;color:var(--navy);flex:0 0 auto}
+.installeer{display:inline-flex;align-items:center;gap:8px;margin:12px auto 0;background:var(--geel);color:var(--navy);border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.installeer[hidden]{display:none}
+.stappen{margin:0 0 14px;padding-left:22px;font-size:15px;line-height:1.55}
+.stappen li{margin-bottom:6px}
 .melding{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);z-index:20;background:var(--geel);color:var(--navy);font-weight:600;font-size:14px;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:.3s;max-width:90vw;text-align:center}
 .melding.aan{opacity:1;transform:translate(-50%,0)}
 .proef{background:var(--koraal);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:6px;position:relative;z-index:2}
@@ -114,6 +124,7 @@ button:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
     <h1>In Balans<br>December Door</h1>
     <p class="sub">Elke ochtend om 7:00 gaat er een vakje open. Eén actie, maximaal 5 minuten.</p>
     <div class="status" id="status" aria-live="polite"></div>
+    <div><button class="installeer" id="installeer" hidden>📲 Zet de kalender op je telefoon</button></div>
   </header>
   <div class="grid" id="grid"></div>
   <p class="voet">Je check-in en je ervaringen deel je in de WhatsApp-groep <b>Deel je vakje</b>.<br>Een vakje gemist? Geen probleem, open vakjes blijven open.<br>FitCoach Mirlande Besemer · <a href="https://mirlande.nl">mirlande.nl</a></p>
@@ -132,6 +143,13 @@ button:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
     </div>
   </div>
 </div>
+<div class="scherm" id="i-scherm" role="dialog" aria-modal="true" aria-labelledby="i-titel">
+  <div class="kaart">
+    <div class="kop"><span class="emo">📲</span><div><small>Elke ochtend met één tik</small><h2 id="i-titel">Zet de kalender op je telefoon</h2></div></div>
+    <div id="i-uitleg"></div>
+    <div class="knoppen"><button class="knop sec" id="i-sluit" style="flex:1">Sluiten</button></div>
+  </div>
+</div>
 <div class="melding" id="melding" role="status"></div>
 
 <script>
@@ -141,7 +159,7 @@ button:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
    extra: leeg laten ("") als er die dag geen extraatje is.
    ================================================================ */
 const VAKJES = [
- {emo:"🎄",titel:"Welkom!",tekst:"De komende 24 dagen krijg je elke ochtend één kleine actie. Geen dieet, geen schema: pepernoten en gourmetten mogen gewoon.",actie:"Schrijf in één zin op waarom je meedoet. In je notities of op een briefje op de koelkast. Die zin hebben we op kerstavond weer nodig.",extra:"🎁 Extra cadeautje voor vandaag: vanavond om 21:00 is de gratis online webinar Body & Mind, met echte verhalen van vrouwen. Wie meekijkt, krijgt van mij het gratis december-e-book. Kies bij het aanmelden Mirlande als je coach.",extraLink:"https://mijnfitcentre.nl/webinar",extraLinkTekst:"Meld je gratis aan voor de webinar",check:"✅ als je zin er staat. En stem in de poll in de groep."},
+ {emo:"🎄",titel:"Welkom!",tekst:"De komende 24 dagen krijg je elke ochtend één kleine actie. Geen dieet, geen schema: pepernoten en gourmetten mogen gewoon.",actie:"Schrijf in één zin op waarom je meedoet. In je notities of op een briefje op de koelkast. Die zin hebben we op kerstavond weer nodig.",extra:"🎁 Extra cadeautje voor vandaag: vanavond om 21:00 is de gratis online webinar Body & Mind, met echte verhalen. Wie meekijkt, krijgt van mij het gratis december-e-book, vol extra tips en recepten voor verschillende doelen. Kies bij het aanmelden Mirlande als je coach.",extraLink:"https://mijnfitcentre.nl/webinar",extraLinkTekst:"Meld je gratis aan voor de webinar",check:"✅ als je zin er staat. En stem in de poll in de groep."},
  {emo:"🥚",titel:"Hoeveel eiwit heb jij nodig?",tekst:"Met genoeg eiwit houd je je spieren sterk, zit je langer vol en grijp je minder snel naar de pepernoten.",actie:"Vul mijn eiwitcalculator in. Dat duurt 2 minuten.",link:"https://thewinningteam.my.canva.site/app-voor-eiwitbehoefte-berekenen",linktekst:"Open de eiwitcalculator",extra:"🎁 Extraatje in de groep: de handpalmkaart. Zo vertaal je je getal naar je eigen hand, zonder tellen.",check:"😮 als het meer was dan je dacht, 👍 als het klopte."},
  {emo:"🥣",titel:"Je ontbijt",tekst:"Je hoeft je ontbijt niet om te gooien. Voeg één ding toe: een eitje of kipfilet op je brood, kwark door je yoghurt of noten over je havermout.",actie:"Kies welk eiwit je morgen aan je ontbijt toevoegt, en zet het klaar.",extra:"",check:"🥚, 🥣 of 🥜 voor wat jij kiest."},
  {emo:"🍫",titel:"Je noodsnack",tekst:"Om 4 uur nog bijna niks gegeten? Dan pak je wat er ligt. En in december ligt er altijd iets. Een noodsnack met eiwit, zonder koken, voorkomt dat.",actie:"Leg je noodsnack voor morgen klaar: in je tas, la of koelkast. Bijvoorbeeld kwark met bessen, rijstwafels met hüttenkäse of een gekookt eitje.",extra:"🎁 Extraatje in de groep: je snoepplan voor pakjesavond.",check:"1, 2, 3 of 🍫 als je je eigen noodsnack hebt."},
@@ -292,6 +310,35 @@ function sluit(){ $('scherm').classList.remove('aan'); }
 $('k-sluit').addEventListener('click',sluit);
 $('scherm').addEventListener('click',e=>{ if(e.target.id==='scherm') sluit(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') sluit(); });
+
+/* ===================== OP JE TELEFOON ZETTEN ===================== */
+(function(){
+  const knop=$('installeer'), scherm=$('i-scherm');
+  const losseApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+  if(losseApp) return;                       /* staat al op het beginscherm */
+  knop.hidden=false;
+  let vraag=null;
+  window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); vraag=e; });
+  window.addEventListener('appinstalled',()=>{ knop.hidden=true; vraag=null; melding('Gelukt! De kalender staat op je telefoon 🎄'); });
+  const ua=navigator.userAgent;
+  const ios=/iPhone|iPad|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/.test(ua) || (ios && !/Safari\//.test(ua));
+  function uitleg(){
+    if(ios && (inApp || /CriOS|FxiOS|EdgiOS/.test(ua))) return '<ol class="stappen"><li>Open deze pagina eerst in <b>Safari</b>: tik op het kompasje of op ⋯ en kies <b>Open in Safari</b>.</li><li>Tik onderin op <b>Deel</b> (het vierkantje met het pijltje omhoog).</li><li>Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</li></ol>';
+    if(ios) return '<ol class="stappen"><li>Tik onderin op <b>Deel</b> (het vierkantje met het pijltje omhoog).</li><li>Scroll een stukje en kies <b>Zet op beginscherm</b>.</li><li>Tik op <b>Voeg toe</b>. Klaar!</li></ol>';
+    if(inApp) return '<ol class="stappen"><li>Tik rechtsboven op de <b>drie puntjes ⋮</b> en kies <b>Openen in Chrome</b> (of in je browser).</li><li>Tik daar weer op <b>⋮</b> en kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>.</li></ol>';
+    return '<ol class="stappen"><li>Tik rechtsboven op de <b>drie puntjes ⋮</b> van je browser.</li><li>Kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>.</li><li>Tik op <b>Toevoegen</b>. Klaar!</li></ol>';
+  }
+  knop.addEventListener('click',async()=>{
+    if(vraag){ vraag.prompt(); try{ const r=await vraag.userChoice; if(r.outcome==='accepted') knop.hidden=true; }catch(e){} vraag=null; return; }
+    $('i-uitleg').innerHTML='<p style="margin:0 0 10px">Dan staat je adventskalender tussen je apps, en open je elke ochtend je vakje met één tik.</p>'+uitleg();
+    scherm.classList.add('aan'); $('i-sluit').focus();
+  });
+  const dicht=()=>scherm.classList.remove('aan');
+  $('i-sluit').addEventListener('click',dicht);
+  scherm.addEventListener('click',e=>{ if(e.target===scherm) dicht(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') dicht(); });
+})();
 
 /* ===================== ANIMATIES ===================== */
 const RUSTIG = matchMedia('(prefers-reduced-motion: reduce)').matches;
