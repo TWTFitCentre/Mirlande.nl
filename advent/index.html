@@ -216,9 +216,11 @@ const TEL_URL = 'https://script.google.com/macros/s/AKfycbzo1llHBUOTEm2avB_7yWGZ
 const JAAR = 2026, UUR_OPEN = 7;
 const DAGEN = ['zo','ma','di','wo','do','vr','za'];
 const $ = id => document.getElementById(id);
+/* In proefmodus (?datum=...) apart opslaan, zodat testen je echte vinkjes niet raakt */
+const OPSLAG_PREFIX = new URLSearchParams(location.search).has('datum') ? 'proef-' : '';
 const opslag = {
-  lees(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}},
-  zet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  lees(k){try{return JSON.parse(localStorage.getItem(OPSLAG_PREFIX+k)||'[]')}catch(e){return []}},
+  zet(k,v){try{localStorage.setItem(OPSLAG_PREFIX+k,JSON.stringify(v))}catch(e){}}
 };
 
 /* Huidige tijd in Nederland. Proefmodus: ?datum=2026-12-05T08:00 */
@@ -255,6 +257,15 @@ function tel(gebeurtenis, vakje){
 const geopend = new Set(opslag.lees('ibdd-geopend'));
 const gedaan = new Set(opslag.lees('ibdd-gedaan'));
 let nu = nuNL(), tot = openTot(nu), actief = null;
+/* Vinkjes bij vakjes die nog dicht zijn kunnen niet echt zijn (bv. overgebleven van een test): opruimen */
+if(!PROEF){
+  [[geopend,'ibdd-geopend'],[gedaan,'ibdd-gedaan']].forEach(([set,k])=>{
+    const voor=set.size; [...set].forEach(i=>{ if(!(i>=1 && i<=tot)) set.delete(i); });
+    if(set.size!==voor) opslag.zet(k,[...set]);
+  });
+}
+/* Alleen afgevinkte vakjes tellen die ook echt open zijn */
+function aantalGedaan(){ return [...gedaan].filter(i=>i>=1 && i<=tot).length; }
 
 function status(){
   let t;
@@ -263,8 +274,8 @@ function status(){
     t = dagen!==null && dagen>0 ? 'Nog <b>'+dagen+(dagen===1?' nachtje':' nachtjes')+'</b> slapen. Vakje 1 opent op di 1 december om 7:00.' : 'Vakje 1 opent op di 1 december om 7:00.';
     if(nu.j===JAAR && nu.m===11 && nu.d===30) t='Morgenochtend om 7:00 gaat <b>vakje 1</b> open!';
   } else if(tot<24){
-    t = gedaan.size ? 'Je hebt al <b>'+gedaan.size+' van de 24</b> vakjes gedaan. Lekker bezig!' : 'Vakje <b>'+tot+'</b> staat voor je klaar.';
-  } else t = 'Alle 24 vakjes zijn open. <b>'+gedaan.size+'</b> heb je afgevinkt.';
+    t = aantalGedaan() ? 'Je hebt al <b>'+aantalGedaan()+' van de 24</b> vakjes gedaan. Lekker bezig!' : 'Vakje <b>'+tot+'</b> staat voor je klaar.';
+  } else t = 'Alle 24 vakjes zijn open. <b>'+aantalGedaan()+'</b> heb je afgevinkt.';
   $('status').innerHTML = t;
 }
 
@@ -323,7 +334,7 @@ function knopStand(){ const k=$('k-gedaan'), d=gedaan.has(actief); k.textContent
 $('k-gedaan').addEventListener('click',()=>{
   if(gedaan.has(actief)){ gedaan.delete(actief); tel('ongedaan',actief); } else { tel('gedaan',actief);
     const r=$('k-gedaan').getBoundingClientRect(); uitbarsting(r.left+r.width/2, r.top, 18);
-    setTimeout(()=>{ sluit(); isKerst() ? sleeVliegt() : pepernotenregen(); },700); gedaan.add(actief); melding(gedaan.size===24?'Alle 24! Wat ben ik trots op je ❤️':'Top! Vergeet je check-in in de groep niet.'); }
+    setTimeout(()=>{ sluit(); isKerst() ? sleeVliegt() : pepernotenregen(); },700); gedaan.add(actief); melding(aantalGedaan()===24?'Alle 24! Wat ben ik trots op je ❤️':'Top! Vergeet je check-in in de groep niet.'); }
   opslag.zet('ibdd-gedaan',[...gedaan]); knopStand(); teken();
 });
 function sluit(){ $('scherm').classList.remove('aan'); }
