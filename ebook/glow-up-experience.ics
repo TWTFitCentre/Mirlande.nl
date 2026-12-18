@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mirlande Besemer//Glow-Up Experience//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:glow-up-experience-20270120@mirlande.nl
+DTSTAMP:20261218T080000Z
+DTSTART;TZID=Europe/Amsterdam:20270120T193000
+DTEND;TZID=Europe/Amsterdam:20270120T220000
+SUMMARY:Glow-Up Experience met Mirlande
+DESCRIPTION:Een avond met beauty, gezelligheid en iets lekkers. Vragen? App Mirlande: 06 57 32 71 38.
+END:VEVENT
+END:VCALENDAR
