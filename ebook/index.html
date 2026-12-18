@@ -89,19 +89,19 @@ footer a{color:inherit}
       <p class="lead">Dank je wel voor je bestelling! Vul hieronder je naam en e-mailadres in en download meteen mijn e-book: een terugblik op 2026, een sterke mindset, je plan voor 2027 en lekkere recepten voor de feestdagen.</p>
       <p class="lead" style="font-size:16px;margin-top:12px">Dit e-book is een cadeau voor mijn december-klanten. Fijn als je de link voor jezelf houdt.</p>
       <form id="nb" class="card" method="post" novalidate>
-        <!-- LAPOSTA: verborgen velden en spambeveiliging uit Laposta ("Zelf vormgeven van aanmeldformulier", lijst Mailinglijst FitCoach Mirlande) -->
+        <!-- LAPOSTA: verborgen velden en spambeveiliging uit Laposta ("Zelf vormgeven van aanmeldformulier", lijst "E-book Glow & Fit"; met vinkje zet een Laposta-automation iemand ook op de nieuwsbrieflijst) -->
         <input type="hidden" name="a" value="pmnqjip8ww">
-        <input type="hidden" name="l" value="hmsrocnjrd">
+        <input type="hidden" name="l" value="tnd6oaqtdy">
         <input autocomplete="new-password" type="email" id="email" name="email" placeholder="" tabindex="-1" aria-hidden="true" style="position:absolute;top:-9999px;left:-9999px;">
         <script src="https://met-mirlande-in-balans.email-provider.eu/subscribe/check/validate.js"></script>
         <div class="row">
           <label class="f">Voornaam<input type="text" id="voornaam" name="voornaam" autocomplete="given-name" required></label>
           <label class="f">E-mailadres<input type="email" id="emailadres" name="emailadres" autocomplete="email" required></label>
         </div>
-        <label class="check"><input type="checkbox" name="toestemming"><span>Ja, ik wil ook de nieuwsbrief van Mirlande ontvangen, met tips, recepten en uitnodigingen. Afmelden kan altijd.</span></label>
+        <label class="check"><input type="checkbox" id="nieuwsbrief" name="bhpOAkbdKH[]" value="1"><span>Ja, ik wil ook de nieuwsbrief van Mirlande ontvangen, met tips, recepten en uitnodigingen. Afmelden kan altijd.</span></label>
         <div><button class="btn" type="submit">Naar mijn e-book</button></div>
         <p class="msg err" id="nbmsg" role="alert"></p>
-        <p class="small">Het vinkje is vrijblijvend: je krijgt het e-book hoe dan ook. Ik deel je gegevens met niemand.</p>
+        <p class="small">Je krijgt de downloadlinks ook in je mail, zodat je het e-book later nog eens kunt downloaden. Het vinkje voor de nieuwsbrief is vrijblijvend. Ik gebruik je gegevens alleen hiervoor en verkoop ze nooit.</p>
         <p class="small"><a href="/privacy/">Lees mijn privacyverklaring</a></p>
       </form>
     </div>
@@ -120,51 +120,31 @@ footer a{color:inherit}
 
 <script>
 /* ==== Koppeling met Laposta ====
-   Haal in Laposta de HTML op: Relaties > jouw lijst > Verrijken > Aanmelden > "Zelf vormgeven van aanmeldformulier".
-   Vul hieronder in wat daarin staat:
-   - LAPOSTA_ACTION: de action-URL van het <form>
-   - LAPOSTA_VELD_EMAIL / LAPOSTA_VELD_NAAM: de name-attributen van het e-mailveld en het voornaamveld
-     (heeft je lijst geen naamveld, laat LAPOSTA_VELD_NAAM dan leeg)
-   - Zet de verborgen velden en de validate.js-regel uit Laposta op de LAPOSTA-plek in het formulier hierboven
-     (nodig voor Laposta's spambeveiliging). Het verborgen veld "next" mag je weglaten: dit script vult het zelf.
-   Leeg laten = nog niet gekoppeld: wie het vinkje aanzet, stuurt Mirlande een WhatsApp-bericht. */
+   Elke aanvraag gaat naar de Laposta-lijst "E-book Glow & Fit". Een automation in Laposta mailt de downloadlinks
+   en zet wie het nieuwsbriefvinkje aanzet ook op "Mailinglijst FitCoach Mirlande".
+   Veldnamen komen uit Laposta: Relaties > E-book Glow & Fit > Verrijken > Aanmelden > "Zelf vormgeven van aanmeldformulier". */
 const LAPOSTA_ACTION     = "https://met-mirlande-in-balans.email-provider.eu/subscribe/post/v2/index.php";
-const LAPOSTA_VELD_EMAIL = "xz2vwjgkD7";
-const LAPOSTA_VELD_NAAM  = "9LzuPeuZ03";
-const WHATSAPP = "31657327138";
+const LAPOSTA_VELD_EMAIL = "ta3XBPyYGt";
+const LAPOSTA_VELD_NAAM  = "3uZgWeXHFD";
 
 const form = document.getElementById('nb'), msg = document.getElementById('nbmsg');
 const inNaam = document.getElementById('voornaam'), inMail = document.getElementById('emailadres');
-if (LAPOSTA_ACTION) {
-  form.action = LAPOSTA_ACTION;
-  if (LAPOSTA_VELD_EMAIL) inMail.name = LAPOSTA_VELD_EMAIL;
-  inNaam.name = LAPOSTA_VELD_NAAM || '';
-  if (!LAPOSTA_VELD_NAAM) inNaam.removeAttribute('name');
-}
-window.addEventListener('pageshow', () => { form.toestemming.disabled = false; });
+form.action = LAPOSTA_ACTION;
+inMail.name = LAPOSTA_VELD_EMAIL;
+inNaam.name = LAPOSTA_VELD_NAAM;
 function bedanktUrl(naam){ return new URL('bedankt.html?naam=' + encodeURIComponent(naam), location.href).href; }
 
 form.addEventListener('submit', e => {
   const naam = inNaam.value.trim(), mail = inMail.value.trim();
   if (!naam || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+    // stopImmediatePropagation: zo verstuurt Laposta's validate.js het formulier dan ook niet.
     e.preventDefault(); e.stopImmediatePropagation(); msg.textContent = 'Vul je voornaam en een geldig e-mailadres in.'; msg.style.display = 'block'; return;
   }
-  const verder = bedanktUrl(naam);
-  // Geen vinkje: niets opslaan, meteen naar de downloads.
-  // stopImmediatePropagation: zo verstuurt Laposta's validate.js het formulier dan ook niet.
-  if (!form.toestemming.checked) { e.preventDefault(); e.stopImmediatePropagation(); location.href = verder; return; }
-  if (LAPOSTA_ACTION) {
-    // Met vinkje: echte aanmelding bij Laposta; Laposta stuurt daarna door naar de downloads.
-    let next = form.querySelector('input[name="next"]');
-    if (!next) { next = document.createElement('input'); next.type = 'hidden'; next.name = 'next'; form.appendChild(next); }
-    next.value = verder;
-    form.toestemming.disabled = true; // vinkje zelf niet meesturen
-    return; // formulier gaat gewoon naar Laposta
-  }
-  e.preventDefault();
-  const t = `Hoi Mirlande, ik wil graag je nieuwsbrief ontvangen. Naam: ${naam}, e-mail: ${mail}`;
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, '_blank');
-  location.href = verder;
+  // Laposta stuurt na de aanmelding door naar de downloadpagina.
+  let next = form.querySelector('input[name="next"]');
+  if (!next) { next = document.createElement('input'); next.type = 'hidden'; next.name = 'next'; form.appendChild(next); }
+  next.value = bedanktUrl(naam);
+  // Geen preventDefault: validate.js haalt een token op en verstuurt het formulier naar Laposta.
 });
 </script>
 </body>
