@@ -271,27 +271,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div style="flex: 2 1 320px; min-width: 0;">
 <h2 style="margin: 0 0 12px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.2; font-weight: 700; color: #142836;">Vul in en hang op de koelkast</h2>
 <p style="margin: 0 0 20px; font-size: 19px; line-height: 1.75;">Ik ga … (wat)<br>op … (welke dagen)<br>direct na … (vast moment).<br>Als … (lastig moment), dan … (mijn plan B).</p>
-<p id="nb-ok" role="status" hidden style="margin: 0 0 16px; background: #ffffff; border-radius: 12px; padding: 12px 16px; font-weight: 600; color: #0e7580;">Je bent aangemeld voor de nieuwsbrief. Hier is je invulblad:</p>
-<label id="nb-vink" class="nb-vink" hidden><input type="checkbox" id="nb-ja"><span>Ja, stuur me ook je nieuwsbrief met nieuwe tips. Afmelden kan altijd.</span></label>
-<div id="nb-los"><a href="/goede-voornemens/invulblad-voornemen.pdf" download style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 14px 28px; border-radius: 999px; font-size: 17px; font-weight: 600; line-height: 1.25; text-align: center; background: #0e7580; color: #ffffff;">Download het invulblad (pdf)</a>
-<p style="margin: 10px 0 0; font-size: 14px; color: #3d5f63;">Gratis, 1 A4. Zonder nieuwsbrief hoef je niets in te vullen.</p></div>
-<form id="nb" hidden method="post" action="https://met-mirlande-in-balans.email-provider.eu/subscribe/post/v2/index.php" novalidate>
-<!-- LAPOSTA: zelfde lijst en velden als /nieuwsbrief/ ("Mailinglijst FitCoach Mirlande"). Alleen zichtbaar na het aanvinken. Het veld "email" is de spamval en blijft leeg. -->
+<div id="nb-ok" role="status" hidden>
+<p style="margin: 0 0 16px; background: #ffffff; border-radius: 12px; padding: 14px 18px;"><strong style="color: #0e7580;">Gelukt! Je invulblad is onderweg naar je mail.</strong><br>Niets binnen na een paar minuten? Kijk even in je spam, of download het hier.</p>
+<a href="/goede-voornemens/invulblad-voornemen.pdf" download style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 14px 28px; border-radius: 999px; font-size: 17px; font-weight: 600; line-height: 1.25; text-align: center; background: #0e7580; color: #ffffff;">Download het invulblad (pdf)</a>
+</div>
+<form id="nb" method="post" action="https://met-mirlande-in-balans.email-provider.eu/subscribe/post/v2/index.php" novalidate>
+<!-- LAPOSTA: lijst "Invulblad goede voornemens". Een automation in Laposta mailt de pdf en zet wie het vakje aanvinkt ook op "Mailinglijst FitCoach Mirlande". Het veld "email" is de spamval en blijft leeg. -->
 <input type="hidden" name="a" value="pmnqjip8ww">
-<input type="hidden" name="l" value="hmsrocnjrd">
-<input type="hidden" name="next" value="https://mirlande.nl/goede-voornemens/?aangemeld=1#invulblad">
+<input type="hidden" name="l" value="y3zxje5qjs">
+<input type="hidden" name="next" value="https://mirlande.nl/goede-voornemens/?aangevraagd=1#invulblad">
 <input autocomplete="new-password" type="email" id="email" name="email" placeholder="" tabindex="-1" aria-hidden="true" style="position:absolute;top:-9999px;left:-9999px;">
 <script src="https://met-mirlande-in-balans.email-provider.eu/subscribe/check/validate.js"></script>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
-<label class="nb-l">Voornaam<input type="text" id="voornaam" name="9LzuPeuZ03" autocomplete="given-name" aria-describedby="nb-fout" required></label>
-<label class="nb-l">E-mailadres<input type="email" id="emailadres" name="xz2vwjgkD7" autocomplete="email" aria-describedby="nb-fout" required></label>
+<p style="margin: 0 0 14px; font-weight: 600;">Vul je gegevens in, dan mail ik je het invulblad. Gratis, 1 A4 om te printen.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+<label class="nb-l">Voornaam<input type="text" id="voornaam" name="WEuNw9EmcK" autocomplete="given-name" aria-describedby="nb-fout" required></label>
+<label class="nb-l">E-mailadres<input type="email" id="emailadres" name="LdHvkbBcjL" autocomplete="email" aria-describedby="nb-fout" required></label>
 </div>
+<label class="nb-vink"><input type="checkbox" id="nb-ja" name="yUV0KNRBAi[]" value="1"><span>Ja, stuur me ook je nieuwsbrief met nieuwe tips. Afmelden kan altijd.</span></label>
 <p id="nb-fout" role="alert" hidden style="margin: 0 0 12px; color: #8a2f1c; font-weight: 600;"></p>
-<button type="submit" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 14px 28px; border-radius: 999px; font-size: 17px; font-weight: 600; line-height: 1.25; text-align: center; background: #0e7580; color: #ffffff; border: 0; cursor: pointer;">Aanmelden en downloaden</button>
-<p style="margin: 10px 0 0; font-size: 14px; color: #3d5f63;">Ik gebruik je gegevens alleen voor de nieuwsbrief en verkoop ze nooit. <a href="/privacy/#nieuwsbrief" style="text-decoration: underline;">Privacyverklaring</a></p>
+<button type="submit" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 14px 28px; border-radius: 999px; font-size: 17px; font-weight: 600; line-height: 1.25; text-align: center; background: #0e7580; color: #ffffff; border: 0; cursor: pointer;">Mail mij het invulblad</button>
+<p style="margin: 10px 0 0; font-size: 14px; color: #3d5f63;">Zonder vinkje krijg je alleen het invulblad. Ik verkoop je gegevens nooit. <a href="/privacy/#nieuwsbrief" style="text-decoration: underline;">Privacyverklaring</a></p>
 </form>
 </div>
-<a href="/goede-voornemens/invulblad-voornemen.pdf" style="flex: 1 1 200px; min-width: 0; display: block;"><img src="/img/voornemens-invulblad.jpg" alt="Voorbeeld van het invulblad Dit ga ik wél doen, met hokjes voor vier weken" width="620" height="877" loading="lazy" style="display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto; border-radius: 8px; box-shadow: 0 10px 30px rgba(20,40,54,.18); transform: rotate(2deg);"></a>
+<div style="flex: 1 1 200px; min-width: 0;"><img src="/img/voornemens-invulblad.jpg" alt="Voorbeeld van het invulblad Dit ga ik wél doen, met hokjes voor vier weken" width="620" height="877" loading="lazy" style="display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto; border-radius: 8px; box-shadow: 0 10px 30px rgba(20,40,54,.18); transform: rotate(2deg);"></div>
 </div>
 </div>
 </section>
@@ -398,18 +400,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </section>
 
 <script>
-/* Invulblad: zonder vinkje direct downloaden, met vinkje eerst aanmelden bij Laposta. */
+/* Invulblad: iedereen vult voornaam en e-mailadres in, Laposta mailt de pdf. Het nieuwsbriefvakje is vrijblijvend. */
 (function(){
-  var $=function(i){return document.getElementById(i);},form=$('nb'),los=$('nb-los'),ja=$('nb-ja'),fout=$('nb-fout'),naam=$('voornaam'),mail=$('emailadres');
-  if(/[?&]aangemeld=1/.test(location.search)){$('nb-ok').hidden=false;history.replaceState(null,'',location.pathname+'#invulblad');return;}
-  $('nb-vink').hidden=false;
-  function wissel(){form.hidden=!ja.checked;los.hidden=ja.checked;}
-  ja.addEventListener('change',function(){wissel();if(ja.checked)naam.focus();});wissel();
+  var $=function(i){return document.getElementById(i);},form=$('nb'),fout=$('nb-fout'),naam=$('voornaam'),mail=$('emailadres');
+  if(/[?&]aangevraagd=1/.test(location.search)){$('nb-ok').hidden=false;form.hidden=true;history.replaceState(null,'',location.pathname+'#invulblad');return;}
   form.addEventListener('input',function(){fout.hidden=true;});
   form.addEventListener('submit',function(e){
     var n=!!naam.value.trim(),m=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim());
     naam.setAttribute('aria-invalid',!n);mail.setAttribute('aria-invalid',!m);fout.hidden=n&&m;
-    if(ja.checked&&n&&m)return; // validate.js van Laposta verstuurt het formulier
+    if(n&&m)return; // validate.js van Laposta verstuurt het formulier
     e.preventDefault();e.stopImmediatePropagation();
     fout.textContent=!n&&!m?'Vul je voornaam en een geldig e-mailadres in.':!n?'Vul je voornaam in.':'Vul een geldig e-mailadres in.';
     (n?mail:naam).focus();
