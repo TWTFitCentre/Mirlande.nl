@@ -126,8 +126,17 @@ button{font-family:inherit}
 h1,h2{font-family:'Anton','Poppins',system-ui,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em}
 .hand{font-family:'Caveat',cursive!important;text-transform:none!important;letter-spacing:0!important;font-size:28px!important;line-height:1.1;font-weight:700!important}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #142836;outline-offset:2px}
-.nb-vink{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px;font-size:16px;cursor:pointer}
-.nb-vink input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:#0e7580}
+.ck-r{background:#ffffff;border:2px solid transparent;border-radius:16px;margin:0 0 10px;transition:border-color .2s}
+.ck-r.aan{border-color:#0e7580}
+.ck-r label{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;cursor:pointer;font-weight:500}
+.ck-r input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:#0e7580}
+.ck-t{margin:0;padding:0 18px 14px 56px;color:#0e7580;font-weight:600;font-size:16px}
+.ck-uit{margin:20px 0 0;background:#ffffff;border-radius:16px;padding:18px 22px}
+.ck-uit.hoog{background:#0e7580;color:#ffffff}
+.ck-balk{display:flex;gap:6px;margin:14px 0 0}
+.ck-balk i{flex:1;height:10px;border-radius:9px;background:#d9e8ea;transition:background .2s}
+.ck-balk i.vol{background:#0e7580}
+.hoog .ck-balk i{background:#3d8f98}.hoog .ck-balk i.vol{background:#fff8c2}
 </style>
 <script src="/site.js" defer></script>
 </head>
@@ -252,38 +261,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <section id="wat-helpt" style="background: #e6f5f6;">
 <div style="max-width: 1160px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 40px); box-sizing: border-box;">
 <h2 style="margin: 0 0 32px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.2; font-weight: 700; color: #142836;">Wat helpt dan wel? 5 dingen om anders te doen</h2>
-<ol style="margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px;">
+<ol style="margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 20px;">
 <li style="flex: 1 1 300px; min-width: 0; background: #ffffff; border: 1px solid #d9e8ea; border-radius: 20px; padding: 24px; list-style: none;"><p style="margin: 0 0 6px; font-family: 'Anton','Poppins',sans-serif; font-size: 28px; color: #0e7580; line-height: 1;">1</p><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600; color: #142836;">Eet genoeg, en begin daar ’s ochtends mee</h3><p style="margin: 0; color: #3d5f63;">Sla geen maaltijden over om ‘in te halen’. Een vast, voedzaam ontbijt met genoeg eiwit geeft je dag een rustige start.</p></li>
 <li style="flex: 1 1 300px; min-width: 0; background: #ffffff; border: 1px solid #d9e8ea; border-radius: 20px; padding: 24px; list-style: none;"><p style="margin: 0 0 6px; font-family: 'Anton','Poppins',sans-serif; font-size: 28px; color: #0e7580; line-height: 1;">2</p><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600; color: #142836;">Train twee keer per week je spieren</h3><p style="margin: 0; color: #3d5f63;">In een onderzoek van anderhalf jaar bij 60-plussers verloor de groep die afviel met krachttraining 7,8 kilo vet en maar 0,8 kilo spier- en ander vetvrij weefsel. Met alleen een dieet was dat 4,8 en 1,0 kilo. <sup><a href="#bron-12" aria-label="Bron 12" style="color: #0e7580;">12</a></sup></p></li>
 <li style="flex: 1 1 300px; min-width: 0; background: #ffffff; border: 1px solid #d9e8ea; border-radius: 20px; padding: 24px; list-style: none;"><p style="margin: 0 0 6px; font-family: 'Anton','Poppins',sans-serif; font-size: 28px; color: #0e7580; line-height: 1;">3</p><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600; color: #142836;">Wandel of fiets de rest van de week</h3><p style="margin: 0; color: #3d5f63;">De Gezondheidsraad adviseert minstens 150 minuten matig bewegen per week, verdeeld over meerdere dagen. <sup><a href="#bron-13" aria-label="Bron 13" style="color: #0e7580;">13</a></sup> Een stevige wandeling telt gewoon mee.</p></li>
 <li style="flex: 1 1 300px; min-width: 0; background: #ffffff; border: 1px solid #d9e8ea; border-radius: 20px; padding: 24px; list-style: none;"><p style="margin: 0 0 6px; font-family: 'Anton','Poppins',sans-serif; font-size: 28px; color: #0e7580; line-height: 1;">4</p><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600; color: #142836;">Zet je rust in je agenda</h3><p style="margin: 0; color: #3d5f63;">Kies vaste sportdagen, dan weet je ook meteen wanneer je rust hebt. Kies ook een vaste bedtijd.</p></li>
 <li style="flex: 1 1 300px; min-width: 0; background: #ffffff; border: 1px solid #d9e8ea; border-radius: 20px; padding: 24px; list-style: none;"><p style="margin: 0 0 6px; font-family: 'Anton','Poppins',sans-serif; font-size: 28px; color: #0e7580; line-height: 1;">5</p><h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600; color: #142836;">Staat de weegschaal stil? Kijk eerst, schrap daarna pas</h3><p style="margin: 0; color: #3d5f63;">Hoe sliep je? Hoeveel stress had je? Hoe zit je broek? Verander één ding en geef het een paar weken.</p></li>
-<li style="flex: 1 1 300px; min-width: 0; min-height: 230px; position: relative; list-style: none; border-radius: 20px; overflow: hidden;"><img src="/img/cortisol-strand.jpg" alt="Mirlande wandelt langs de vloedlijn op het strand" width="1100" height="825" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%;"></li>
+<li style="flex: 1 1 300px; min-width: 0; min-height: 250px; position: relative; list-style: none; border-radius: 20px; overflow: hidden;"><img src="/img/cortisol-strand.jpg" alt="Mirlande wandelt langs de vloedlijn op het strand" width="1100" height="825" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 88%;"></li>
 </ol>
 </div>
 </section>
 
 <!-- Check -->
 <section id="check" style="background: #ffffff;">
-<div style="max-width: 1160px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 40px); box-sizing: border-box;">
+<div style="max-width: 1160px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 40px) 0; box-sizing: border-box;">
 <div style="max-width: 820px; margin: 0 auto; background: #fff8c2; border-radius: 28px; padding: clamp(24px, 4vw, 44px);">
 <h2 style="margin: 0 0 12px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.2; font-weight: 700; color: #142836;">Doe je te veel? Check het zelf</h2>
-<p style="margin: 0 0 16px; font-size: 19px;">Tel hoe vaak je ja zegt:</p>
-<label class="nb-vink"><input type="checkbox" class="ck"><span>Ik sla minstens twee keer per week een maaltijd over om af te vallen.</span></label>
-<label class="nb-vink"><input type="checkbox" class="ck"><span>Ik train door als ik eigenlijk uitgeput ben.</span></label>
-<label class="nb-vink"><input type="checkbox" class="ck"><span>Er zit geen regelmaat in mijn week: ik heb geen vaste sportdagen en rustdagen.</span></label>
-<label class="nb-vink"><input type="checkbox" class="ck"><span>Ik slaap de meeste nachten te kort of onrustig.</span></label>
-<label class="nb-vink"><input type="checkbox" class="ck"><span>Ik heb ’s avonds vaak eetbuien of enorme trek.</span></label>
-<label class="nb-vink"><input type="checkbox" class="ck"><span>Ik voel me schuldig als ik een training mis.</span></label>
-<p id="ck-uit" role="status" style="margin: 0 0 12px; font-weight: 700; color: #0e7580;" hidden></p>
-<p style="margin: 0 0 16px;"><strong>Drie keer ja of meer?</strong> Doe er dan deze week niets bij. Haal juist iets weg, of eet weer drie normale maaltijden per dag.</p>
-<p style="margin: 0; font-size: 14px; color: #3d5f63;">Dit lijstje is een hulpmiddel en geen medische test.</p>
+<p style="margin: 0 0 16px; font-size: 19px;">Vink aan wat je herkent. Je krijgt meteen een tip.</p>
+<div class="ck-r"><label><input type="checkbox" class="ck" aria-describedby="ck-t0"><span>Ik sla minstens twee keer per week een maaltijd over om af te vallen.</span></label><p id="ck-t0" class="ck-t" hidden>Begin hier: eet deze week weer drie normale maaltijden per dag.</p></div>
+<div class="ck-r"><label><input type="checkbox" class="ck" aria-describedby="ck-t1"><span>Ik train door als ik eigenlijk uitgeput ben.</span></label><p id="ck-t1" class="ck-t" hidden>Kies dan voor rust. Heb je wel zin, maar weinig energie? Maak je training korter.</p></div>
+<div class="ck-r"><label><input type="checkbox" class="ck" aria-describedby="ck-t2"><span>Er zit geen regelmaat in mijn week: ik heb geen vaste sportdagen en rustdagen.</span></label><p id="ck-t2" class="ck-t" hidden>Zet je sportdagen vast in je agenda. De andere dagen zijn voor rust.</p></div>
+<div class="ck-r"><label><input type="checkbox" class="ck" aria-describedby="ck-t3"><span>Ik slaap de meeste nachten te kort of onrustig.</span></label><p id="ck-t3" class="ck-t" hidden>Kies een vaste bedtijd en train niet zwaar in het uur ervoor.</p></div>
+<div class="ck-r"><label><input type="checkbox" class="ck" aria-describedby="ck-t4"><span>Ik heb ’s avonds vaak eetbuien of enorme trek.</span></label><p id="ck-t4" class="ck-t" hidden>Kijk eerst of je overdag genoeg eet. Heb je vaak eetbuien en zit je daarmee? Praat erover met je huisarts.</p></div>
+<div class="ck-r"><label><input type="checkbox" class="ck" aria-describedby="ck-t5"><span>Ik voel me schuldig als ik een training mis.</span></label><p id="ck-t5" class="ck-t" hidden>Een training missen mag. Pak op je volgende sportdag gewoon de draad weer op.</p></div>
+<div id="ck-uit" class="ck-uit" role="status">
+<p id="ck-kop" style="margin: 0 0 4px; font-weight: 700; font-size: 20px;">Drie keer ja of meer?</p>
+<p id="ck-tekst" style="margin: 0;">Doe er deze week niets bij. Haal juist iets weg, of eet weer drie normale maaltijden per dag.</p>
+<div class="ck-balk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div id="ck-hulp" hidden style="margin: 16px 0 0;"><a href="/afspraak/" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; padding: 14px 28px; border-radius: 999px; font-size: 17px; font-weight: 600; line-height: 1.25; text-align: center; background: #0e7580; color: #ffffff;">Plan je gratis kennismaking</a></div>
+<p style="margin: 16px 0 0; font-size: 14px; color: #3d5f63;">Dit lijstje is een hulpmiddel en geen medische test. Je antwoorden worden niet bewaard. <button type="button" id="ck-wis" hidden style="background: none; border: 0; padding: 4px 0; font-size: 14px; color: #0e7580; text-decoration: underline; cursor: pointer;">Opnieuw beginnen</button></p>
 </div>
 </div>
 </section>
 
 <!-- Reviews -->
-<section id="reviews" aria-label="Reviews van klanten" style="background: #ffffff; padding-top: clamp(40px, 6vw, 72px);">
+<section id="reviews" aria-label="Reviews van klanten" style="background: #ffffff; padding-top: clamp(28px, 3vw, 40px);">
 <div style="max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); box-sizing: border-box;">
 <p style="margin: 0 0 18px; font-size: 16px; font-weight: 600; color: #142836;"><span aria-hidden="true" style="color: #e8a400; letter-spacing: 1px;">★★★★★</span> 5,0 op Google · wat klanten zeggen over mijn begeleiding</p>
 </div>
@@ -372,10 +385,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <script>
 /* Checklist: telt alleen op het scherm, er wordt niets bewaard of verstuurd. */
 (function(){
-  var v=document.querySelectorAll('.ck'),u=document.getElementById('ck-uit');
-  v.forEach(function(c){c.addEventListener('change',function(){
-    var n=document.querySelectorAll('.ck:checked').length;u.hidden=!n;u.textContent='Je zei '+n+' keer ja.';
-  });});
+  var $=function(i){return document.getElementById(i);},v=[].slice.call(document.querySelectorAll('.ck')),b=document.querySelectorAll('.ck-balk i'),hoog=$('ck-tekst').textContent;
+  function toon(){
+    var n=v.filter(function(c){return c.checked;}).length;
+    v.forEach(function(c,i){$('ck-t'+i).hidden=!c.checked;c.closest('.ck-r').classList.toggle('aan',c.checked);});
+    b.forEach(function(e,i){e.className=i<n?'vol':'';});
+    $('ck-uit').classList.toggle('hoog',n>2);
+    $('ck-kop').textContent=n?'Je zei '+n+' keer ja':'Nog niets aangevinkt';
+    $('ck-tekst').textContent=n>2?hoog:n?'Kies één tip hierboven en probeer die een paar weken.':'Herken je niets? Dan lijkt je plan goed bij je te passen.';
+    $('ck-hulp').hidden=n<3;$('ck-wis').hidden=!n;
+  }
+  v.forEach(function(c){c.addEventListener('change',toon);});
+  $('ck-wis').addEventListener('click',function(){v.forEach(function(c){c.checked=false;});toon();v[0].focus();});
+  toon();
 })();
 </script>
 
