@@ -1,12 +1,12 @@
 /* Banner webinar Sport & Voeding, dinsdag 12 januari 2027.
-   Staat direct onder het menu. Homepage: <script src="/webinar-banner.js" data-groot></script>, andere pagina's zonder data-groot.
+   Homepage: als blok onder 'Waar ik je mee help', met <script src="/webinar-banner.js" data-groot></script>.
+   Andere pagina's: direct onder het menu, zonder data-groot.
    Verdwijnt vanzelf na afloop (zelfde moment als waarop het aanmeldformulier sluit). Daarna mag alles hiervan weg. */
 (function () {
   'use strict';
-  var BEGIN = new Date('2027-01-01T00:00:00+01:00'); // tot en met 31 december staat de 10-day challenge er
   var EINDE = new Date('2027-01-12T21:30:00+01:00');
   var hier = document.currentScript;
-  if (!hier || new Date() < BEGIN || new Date() >= EINDE) return;
+  if (!hier || new Date() >= EINDE) return;
   var groot = hier.hasAttribute('data-groot');
   var css =
     '.wb{background:#142836;color:#fff;font-size:16px;line-height:1.45}' +
@@ -18,6 +18,7 @@
     '.wb-tip{margin-top:4px!important;font-size:14px}' +
     '.wb-knop{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;box-sizing:border-box;border-radius:999px;background:#fff8c2;color:#142836;font-weight:700}' +
     '.wb-knop:focus-visible{outline:3px solid #fff;outline-offset:3px}' +
+    '.wb-groot{margin-bottom:clamp(28px,4vw,44px)}' +
     '.wb-groot .wb-in{padding-top:22px;padding-bottom:22px;justify-content:flex-start}' +
     '.wb-groot .wb-titel{font-size:clamp(28px,3.4vw,40px);line-height:1.1}' +
     '.wb-groot .wb-wanneer{margin-top:8px!important;font-size:18px}' +
