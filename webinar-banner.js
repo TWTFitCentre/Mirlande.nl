@@ -3,9 +3,10 @@
    Verdwijnt vanzelf na afloop (zelfde moment als waarop het aanmeldformulier sluit). Daarna mag alles hiervan weg. */
 (function () {
   'use strict';
+  var BEGIN = new Date('2027-01-01T00:00:00+01:00'); // tot en met 31 december staat de 10-day challenge er
   var EINDE = new Date('2027-01-12T21:30:00+01:00');
   var hier = document.currentScript;
-  if (!hier || new Date() >= EINDE) return;
+  if (!hier || new Date() < BEGIN || new Date() >= EINDE) return;
   var groot = hier.hasAttribute('data-groot');
   var css =
     '.wb{background:#142836;color:#fff;font-size:16px;line-height:1.45}' +

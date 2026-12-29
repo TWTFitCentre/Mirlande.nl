@@ -167,7 +167,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <script src="/webinar-banner.js" data-groot></script>
 
 <!-- 10-day lifestyle challenge: vaste plek. Start elke maand op de 1e en de 15e; het script zet de eerstvolgende datum neer.
-     DAGEN_VOORAF: zoveel dagen voor de start springt het blok naar de volgende ronde (deelnemers hebben hun ontbijt 2 dagen vooraf in huis nodig). -->
+     Een ronde blijft staan tot en met de dag voor de start. Van LAGER_VAN tot en met LAGER_TOT heeft de webinarbanner de plek bovenaan
+     en staat dit blok lager op de pagina, onder 'Waar ik je mee help'. -->
 <section id="10-day" aria-labelledby="tien-titel" style="background: #e6f5f6; border-bottom: 1px solid #d9e8ea; scroll-margin-top: 16px;">
 <div style="max-width: 1160px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; box-sizing: border-box;">
 <div style="flex: 1 1 420px; min-width: 0; max-width: 760px;">
@@ -178,9 +179,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <a id="tien-knop" class="tien-knop" href="https://wa.me/31657327138?text=Hoi%20Mirlande%2C%20ik%20wil%20graag%20meedoen%20met%20de%2010-day%20lifestyle%20challenge." target="_blank" rel="noopener" style="flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 10px 26px; border-radius: 999px; font-weight: 600; line-height: 1.25; background: #0e7580; color: #ffffff;">Meld je aan via WhatsApp</a>
 </div>
 <script>(function(){
-var DAGEN_VOORAF=5;
-var nl=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam'}).format(new Date()).split('-').map(Number);
-var grens=new Date(Date.UTC(nl[0],nl[1]-1,nl[2]+DAGEN_VOORAF)),j=grens.getUTCFullYear(),m=grens.getUTCMonth(),d=grens.getUTCDate();
+var LAGER_VAN='2027-01-01',LAGER_TOT='2027-01-12';
+var vandaag=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam'}).format(new Date()),nl=vandaag.split('-').map(Number);
+window.tienLager=vandaag>=LAGER_VAN&&vandaag<=LAGER_TOT;
+if(window.tienLager)document.getElementById('10-day').hidden=true;
+var grens=new Date(Date.UTC(nl[0],nl[1]-1,nl[2]+1)),j=grens.getUTCFullYear(),m=grens.getUTCMonth(),d=grens.getUTCDate();
 var start=d===1?new Date(Date.UTC(j,m,1)):d<=15?new Date(Date.UTC(j,m,15)):new Date(Date.UTC(j,m+1,1));
 var f=function(o){o.timeZone='UTC';return new Intl.DateTimeFormat('nl-NL',o).format(start);};
 document.getElementById('tien-start').textContent='Volgende start: '+f({weekday:'long',day:'numeric',month:'long'});
@@ -249,6 +252,7 @@ document.getElementById('tien-knop').href='https://wa.me/31657327138?text='+enco
 </div>
 </div>
 </section>
+<script>if(window.tienLager){var tien=document.getElementById('10-day');document.currentScript.before(tien);tien.style.marginBottom='clamp(28px, 4vw, 44px)';tien.hidden=false;}</script>
 
 <!-- Reviews -->
 <section aria-label="Reviews van klanten" style="background: #ffffff;">
